@@ -39,7 +39,7 @@ int main(int argc, char ** argv)
     string inputstr;
     char ch;
     // silahkan uncomment kode dibawah untuk debugging
-    //cout << "Input tanggal dalam format DD/MM/YYYY:";
+    cout << "Input tanggal dalam format DD/MM/YYYY:";
     cin >> inputstr;
     stringstream ss(inputstr);
     ss >> dayinput >> ch >> monthinput >> ch >> yearinput;
@@ -62,7 +62,7 @@ int main(int argc, char ** argv)
     int ageOfMonth = monthsOld(inputTgl, currentTgl);
     string dayName = dayOfDate(inputTgl);
 
-    cout << ageOfYear << " " << ageOfMonth << " " << dayName;
+    cout << ageOfYear << " " << ageOfMonth << " " << dayName << endl;
     // ----------------------------------------------------------------------------------------------------------------
 
     return 0;
@@ -73,19 +73,46 @@ int main(int argc, char ** argv)
 //*********************************************************************************************************************
 int yearsOld(tm* inputTgl, tm* currentTgl)
 {
-    return 0;
+    int selisih_tahun = currentTgl->tm_year - inputTgl->tm_year;
+    if(currentTgl->tm_mon < inputTgl->tm_mon){ 
+        selisih_tahun--;
+    }else if (currentTgl->tm_mon == inputTgl->tm_mon){
+        if(currentTgl->tm_mday < inputTgl->tm_mday){
+            selisih_tahun--;
+        }
+    }
+    
+    return selisih_tahun;
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
 int monthsOld(tm* inputTgl, tm* currentTgl)
 {
-    return 0;
+    int total_bulan = (currentTgl->tm_year - inputTgl->tm_year) * 12;
+    total_bulan += (currentTgl->tm_mon - inputTgl->tm_mon);
+
+    if(currentTgl->tm_mday < inputTgl->tm_mday){
+        total_bulan--;
+    }
+    return total_bulan;
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
 string dayOfDate(tm* inputTgl)
 {
-    return "RET";
+    mktime(inputTgl);
+    int currentDay = inputTgl->tm_wday;
+    switch (currentDay)
+    {
+        case 0: return "Minggu";
+        case 1: return "Senin";
+        case 2: return "Selasa";
+        case 3: return "Rabu";
+        case 4: return "Kamis";
+        case 5: return "Jumat";
+        case 6: return "Sabtu";
+        default: return "Invalid day";
+    }
 }
 //*********************************************************************************************************************
 //*********************************************************************************************************************
